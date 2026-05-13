@@ -6,7 +6,7 @@ import 'pokemon_state.dart';
 
 class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
   final PokemonRepository repository;
-  
+
   // El BLoC inicializa con el estado "PokemonInitial"
   PokemonBloc({required this.repository}) : super(PokemonInitial()) {
     // Definimos qué hacer cuando llega un evento "GetRandomPokemon"
@@ -23,7 +23,8 @@ class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
         emit(PokemonLoaded(pokemon));
       } catch (e) {
         // 4. Emitir estado de ERROR si algo falla
-        emit(PokemonError('No se pudo atrapar al Pokémon. Verifica tu conexión.'));
+        emit(const PokemonError(
+            'No se pudo atrapar al Pokémon. Verifica tu conexión.'));
       }
     });
   }
